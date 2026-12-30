@@ -9,7 +9,12 @@ import "@/scss/mobile/main.scss";
 
 export default function App({ Component, pageProps }: AppProps) {
   const [theme, setTheme] = useState(
-    createTheme(light as any, { typography: { button: { fontSize: 14, fontWeight: 400, textTransform: "none" } } }),
+    createTheme(light as any, {
+      typography: {
+        h1: { fontSize: 36, fontWeight: 700 },
+        button: { fontSize: 14, fontWeight: 400, textTransform: "none" },
+      },
+    }),
   );
 
   return (

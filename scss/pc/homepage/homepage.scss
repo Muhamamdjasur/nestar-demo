@@ -1,0 +1,140 @@
+#pc-wrap {
+  .home-page {
+    position: relative;
+    width: 100%;
+    height: auto;
+
+    .info-box {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+
+      .left {
+        display: flex;
+        flex-direction: column;
+
+        span {
+          color: #181a20;
+          font-family: Poppins, sans-serif;
+          font-size: 34px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 150%;
+          letter-spacing: -0.646px;
+          text-transform: capitalize;
+
+          &.white {
+            color: #fff;
+          }
+        }
+
+        p {
+          color: #181a20;
+          font-family: Poppins, sans-serif;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 26px;
+
+          &.white {
+            color: #fff;
+          }
+        }
+      }
+
+      .right {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+
+        .pagination-box {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+
+          .swiper-pagination-bullet {
+            &.swiper-pagination-bullet-active {
+              background: #000;
+            }
+          }
+
+          .swiper-trend-next {
+            margin-left: 20px;
+            cursor: pointer;
+          }
+
+          .swiper-trend-prev {
+            margin-right: 20px;
+            cursor: pointer;
+          }
+
+          .swiper-top-next {
+            margin-left: 20px;
+            cursor: pointer;
+          }
+
+          .swiper-top-prev {
+            margin-right: 20px;
+            cursor: pointer;
+          }
+        }
+
+        .more-box {
+          display: flex;
+          flex-direction: row;
+          cursor: pointer;
+          align-items: center;
+
+          span {
+            color: #181a20;
+            font-family: Poppins, sans-serif;
+            font-size: 15px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+
+          img {
+            margin-left: 10px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+
+        .btn-box {
+          display: flex;
+          flex-direction: row;
+
+          button {
+            border-radius: 6px;
+            background: hsla(0, 0%, 100%, 0.07);
+            color: #fff;
+            font-family: Poppins, sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 28px;
+            text-transform: capitalize;
+
+            &:first-child {
+              margin-right: 20px;
+            }
+
+            &.active {
+              border: 1px solid #181a20;
+              background: #fff;
+              color: #181a20;
+              font-family: Poppins, sans-serif;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 28px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

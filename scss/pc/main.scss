@@ -1,6 +1,14 @@
 @use "./top";
 @use "./header";
 @use "./footer";
+@use "./homepage/homepage";
+@use "./homepage/trendProperties";
+@use "./homepage/popularProperties";
+@use "./homepage/advertisement";
+@use "./homepage/topProperties";
+@use "./homepage/topAgents";
+@use "./homepage/events";
+@use "./homepage/communityBoards";
 
 #pc-wrap {
   width: 100%;

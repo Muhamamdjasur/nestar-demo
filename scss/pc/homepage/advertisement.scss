@@ -1,0 +1,11 @@
+#pc-wrap {
+  .home-page {
+    .video-frame {
+      width: 100%;
+      height: 678px;
+      background: #000;
+      transform: perspective(0);
+      box-shadow: -3px 0 20px 14px rgba(52, 52, 52, 0.502);
+    }
+  }
+}

@@ -5,6 +5,9 @@ import { useMemo } from "react";
 import Footer from "@/libs/components/Footer";
 import Top from "@/libs/components/Top";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const withLayoutBasic = (Component: any) => {
   return (props: any) => {

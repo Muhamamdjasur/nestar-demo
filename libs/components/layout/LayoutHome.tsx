@@ -4,6 +4,9 @@ import Footer from "@/libs/components/Footer";
 import HeaderFilter from "@/libs/components/homepage/HeaderFilter";
 import Top from "@/libs/components/Top";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const withLayoutMain = (Component: any) => {
   return (props: any) => {
