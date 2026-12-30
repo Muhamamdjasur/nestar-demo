@@ -12,6 +12,7 @@ export default function App({ Component, pageProps }: AppProps) {
     createTheme(light as any, {
       typography: {
         h1: { fontSize: 36, fontWeight: 700 },
+        body2: { fontSize: 15, fontWeight: 400 },
         button: { fontSize: 14, fontWeight: 400, textTransform: "none" },
       },
     }),

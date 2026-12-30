@@ -260,3 +260,5 @@ export const propertyList: Property[] = [
   titanVilla,
   seoulVilla,
 ];
+
+export const propertyTotal: number = 13;
