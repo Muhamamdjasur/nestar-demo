@@ -1,0 +1,10 @@
+#mobile-wrap {
+  .video-frame {
+    margin: 20px 0;
+    width: 100%;
+    height: 300px;
+    background: #000;
+    transform: perspective(0);
+    box-shadow: -3px 0 20px 14px rgba(52, 52, 52, 0.502);
+  }
+}

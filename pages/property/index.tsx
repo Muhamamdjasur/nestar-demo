@@ -6,9 +6,11 @@ import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import Filter from "@/libs/components/property/Filter";
 import PropertyCard from "@/libs/components/property/PropertyCard";
 import { propertyList, propertyTotal } from "@/libs/data/properties";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import { Property } from "@/libs/types/property/property";
 
 const PropertyList: NextPage = () => {
+  const device = useDeviceDetect();
   const [properties, setProperties] = useState<Property[]>(propertyList);
   const [total, setTotal] = useState<number>(propertyTotal);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -42,84 +44,88 @@ const PropertyList: NextPage = () => {
     setAnchorEl(null);
   };
 
-  return (
-    <div id="property-list-page" style={{ position: "relative" }}>
-      <div className="container">
-        <Box component={"div"} className={"right"}>
-          <span>Sort by</span>
-          <div>
-            <Button onClick={sortingClickHandler} endIcon={<KeyboardArrowDownRoundedIcon />}>
-              {filterSortName}
-            </Button>
-            <Menu
-              anchorEl={anchorEl}
-              open={sortingOpen}
-              onClose={sortingCloseHandler}
-              sx={{ paddingTop: "5px" }}
-            >
-              <MenuItem
-                onClick={sortingHandler}
-                id={"new"}
-                disableRipple
-                sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
+  if (device === "mobile") {
+    return <h1>PROPERTIES MOBILE</h1>;
+  } else {
+    return (
+      <div id="property-list-page" style={{ position: "relative" }}>
+        <div className="container">
+          <Box component={"div"} className={"right"}>
+            <span>Sort by</span>
+            <div>
+              <Button onClick={sortingClickHandler} endIcon={<KeyboardArrowDownRoundedIcon />}>
+                {filterSortName}
+              </Button>
+              <Menu
+                anchorEl={anchorEl}
+                open={sortingOpen}
+                onClose={sortingCloseHandler}
+                sx={{ paddingTop: "5px" }}
               >
-                New
-              </MenuItem>
-              <MenuItem
-                onClick={sortingHandler}
-                id={"lowest"}
-                disableRipple
-                sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
-              >
-                Lowest Price
-              </MenuItem>
-              <MenuItem
-                onClick={sortingHandler}
-                id={"highest"}
-                disableRipple
-                sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
-              >
-                Highest Price
-              </MenuItem>
-            </Menu>
-          </div>
-        </Box>
-        <Stack className={"property-page"}>
-          <Stack className={"filter-config"}>
-            <Filter />
-          </Stack>
-          <Stack className="main-config" mb={"76px"}>
-            <Stack className={"list-config"}>
-              {properties?.length === 0 ? (
-                <div className={"no-data"}>
-                  <img src="/img/icons/icoAlert.svg" alt="" />
-                  <p>No Properties found!</p>
-                </div>
-              ) : (
-                properties.map((property: Property) => {
-                  return <PropertyCard property={property} key={property?._id} />;
-                })
-              )}
+                <MenuItem
+                  onClick={sortingHandler}
+                  id={"new"}
+                  disableRipple
+                  sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
+                >
+                  New
+                </MenuItem>
+                <MenuItem
+                  onClick={sortingHandler}
+                  id={"lowest"}
+                  disableRipple
+                  sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
+                >
+                  Lowest Price
+                </MenuItem>
+                <MenuItem
+                  onClick={sortingHandler}
+                  id={"highest"}
+                  disableRipple
+                  sx={{ boxShadow: "rgba(149, 157, 165, 0.2) 0px 8px 24px" }}
+                >
+                  Highest Price
+                </MenuItem>
+              </Menu>
+            </div>
+          </Box>
+          <Stack className={"property-page"}>
+            <Stack className={"filter-config"}>
+              <Filter />
             </Stack>
-            <Stack className="pagination-config">
-              {properties.length !== 0 && (
-                <Stack className="pagination-box">
-                  <Pagination page={1} count={Math.ceil(total / 9)} shape="circular" color="primary" />
-                </Stack>
-              )}
-              {properties.length !== 0 && (
-                <Stack className="total-result">
-                  <Typography>
-                    Total {total} propert{total > 1 ? "ies" : "y"} available
-                  </Typography>
-                </Stack>
-              )}
+            <Stack className="main-config" mb={"76px"}>
+              <Stack className={"list-config"}>
+                {properties?.length === 0 ? (
+                  <div className={"no-data"}>
+                    <img src="/img/icons/icoAlert.svg" alt="" />
+                    <p>No Properties found!</p>
+                  </div>
+                ) : (
+                  properties.map((property: Property) => {
+                    return <PropertyCard property={property} key={property?._id} />;
+                  })
+                )}
+              </Stack>
+              <Stack className="pagination-config">
+                {properties.length !== 0 && (
+                  <Stack className="pagination-box">
+                    <Pagination page={1} count={Math.ceil(total / 9)} shape="circular" color="primary" />
+                  </Stack>
+                )}
+                {properties.length !== 0 && (
+                  <Stack className="total-result">
+                    <Typography>
+                      Total {total} propert{total > 1 ? "ies" : "y"} available
+                    </Typography>
+                  </Stack>
+                )}
+              </Stack>
             </Stack>
           </Stack>
-        </Stack>
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 };
 
 export default withLayoutBasic(PropertyList);
