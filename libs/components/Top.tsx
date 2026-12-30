@@ -1,6 +1,6 @@
 import { Box, Button, Stack } from "@mui/material";
 import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
-import { CaretDown } from "@phosphor-icons/react";
+import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
