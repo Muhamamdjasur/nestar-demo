@@ -1,4 +1,5 @@
 import { Stack } from "@mui/material";
+import { useTranslation } from "next-i18next";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useMemo } from "react";
@@ -12,6 +13,7 @@ import "swiper/css/pagination";
 const withLayoutBasic = (Component: any) => {
   return (props: any) => {
     const router = useRouter();
+    const { t } = useTranslation("common");
     const device = useDeviceDetect();
     const authHeader = router.pathname === "/account/join";
 
@@ -116,8 +118,8 @@ const withLayoutBasic = (Component: any) => {
               }}
             >
               <Stack className={"container"}>
-                <strong>{memoizedValues.title}</strong>
-                <span>{memoizedValues.desc}</span>
+                <strong>{t(memoizedValues.title)}</strong>
+                <span>{t(memoizedValues.desc)}</span>
               </Stack>
             </Stack>
 

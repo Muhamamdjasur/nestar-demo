@@ -1,8 +1,10 @@
 import { Box, Stack } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { useTranslation } from "next-i18next";
 import { PropertyLocation, PropertyType } from "@/libs/enums/property.enum";
 
 const HeaderFilter = () => {
+  const { t } = useTranslation("common");
   const propertyLocation = Object.values(PropertyLocation);
   const propertyType = Object.values(PropertyType);
 
@@ -10,22 +12,22 @@ const HeaderFilter = () => {
     <Stack className={"search-box"}>
       <Stack className={"select-box"}>
         <Box component={"div"} className={"box"}>
-          <span>Location </span>
+          <span>{t("Location")} </span>
           <ExpandMoreIcon />
         </Box>
         <Box className={"box"}>
-          <span> Property type </span>
+          <span> {t("Property type")} </span>
           <ExpandMoreIcon />
         </Box>
         <Box className={"box"}>
-          <span>Rooms</span>
+          <span>{t("Rooms")}</span>
           <ExpandMoreIcon />
         </Box>
       </Stack>
       <Stack className={"search-box-other"}>
         <Box className={"advanced-filter"}>
           <img src="/img/icons/tune.svg" alt="" />
-          <span>Advanced</span>
+          <span>{t("Advanced")}</span>
         </Box>
         <Box className={"search-btn"}>
           <img src="/img/icons/search_white.svg" alt="" />

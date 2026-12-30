@@ -16,9 +16,12 @@
     "@mui/material": "^5.16.0",
     "@phosphor-icons/react": "^2.1.10",
     "graphql": "^16.16.0",
+    "i18next": "^25.10.10",
     "next": "14.2.35",
+    "next-i18next": "^15.4.3",
     "react": "^18",
     "react-dom": "^18",
+    "react-i18next": "^15.7.4",
     "sass": "^1.109.0",
     "swiper": "^8.4.7"
   },

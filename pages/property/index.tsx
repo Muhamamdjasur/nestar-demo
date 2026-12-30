@@ -2,6 +2,7 @@ import { useQuery } from "@apollo/client";
 import { Box, Button, Menu, MenuItem, Pagination, Stack, Typography } from "@mui/material";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import { NextPage } from "next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { MouseEvent, useEffect, useState } from "react";
 import { GET_PROPERTIES } from "@/apollo/user/query";
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
@@ -12,6 +13,12 @@ import { Direction } from "@/libs/enums/common.enum";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import { Properties, Property } from "@/libs/types/property/property";
 import { PropertiesInquiry } from "@/libs/types/property/property.input";
+
+export const getStaticProps = async ({ locale }: any) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ["common"])),
+  },
+});
 
 const initialInput: PropertiesInquiry = {
   page: 1,
