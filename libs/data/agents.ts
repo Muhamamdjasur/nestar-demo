@@ -21,8 +21,8 @@ export const topAgents: Member[] = [
     memberRank: 200,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-01-12T09:47:41.000Z"),
+    updatedAt: new Date("2026-01-12T09:47:41.000Z"),
   },
   {
     _id: "696577c2d9756de02ddda5a8",
@@ -31,6 +31,7 @@ export const topAgents: Member[] = [
     memberAuthType: MemberAuthType.PHONE,
     memberPhone: "",
     memberNick: "Justin",
+    memberFullName: "JUSTIN AGZAMOVICH",
     memberImage: "",
     memberProperties: 4,
     memberArticles: 0,
@@ -43,8 +44,8 @@ export const topAgents: Member[] = [
     memberRank: 138,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-01-12T22:37:54.000Z"),
+    updatedAt: new Date("2026-01-12T22:37:54.000Z"),
   },
   {
     _id: "696577e8d9756de02ddda5c4",
@@ -65,8 +66,8 @@ export const topAgents: Member[] = [
     memberRank: 137,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-01-12T22:38:32.000Z"),
+    updatedAt: new Date("2026-01-12T22:38:32.000Z"),
   },
   {
     _id: "696578b8d9756de02ddda5fc",
@@ -87,8 +88,8 @@ export const topAgents: Member[] = [
     memberRank: 98,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-01-12T22:42:00.000Z"),
+    updatedAt: new Date("2026-01-12T22:42:00.000Z"),
   },
   {
     _id: "696577d5d9756de02ddda5b6",
@@ -109,8 +110,8 @@ export const topAgents: Member[] = [
     memberRank: 76,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-01-12T22:38:13.000Z"),
+    updatedAt: new Date("2026-01-12T22:38:13.000Z"),
   },
   {
     _id: "6a9e92891c4f12c3ed14092f",
@@ -131,8 +132,8 @@ export const topAgents: Member[] = [
     memberRank: 49,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-09-07T10:31:37.000Z"),
+    updatedAt: new Date("2026-09-07T10:31:37.000Z"),
   },
   {
     _id: "6a105ae1d67204cbeac7a7cf",
@@ -153,8 +154,8 @@ export const topAgents: Member[] = [
     memberRank: 45,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-05-22T13:32:17.000Z"),
+    updatedAt: new Date("2026-05-22T13:32:17.000Z"),
   },
   {
     _id: "6a9d5e47bc04a06579ffe86c",
@@ -175,8 +176,8 @@ export const topAgents: Member[] = [
     memberRank: 18,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-09-06T12:36:23.000Z"),
+    updatedAt: new Date("2026-09-06T12:36:23.000Z"),
   },
   {
     _id: "6a18343d9abb7b407aca0dd0",
@@ -197,7 +198,15 @@ export const topAgents: Member[] = [
     memberRank: 17,
     memberWarnings: 0,
     memberBlocks: 0,
-    createdAt: new Date("2026-01-01T00:00:00.000Z"),
-    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    createdAt: new Date("2026-05-28T12:25:33.000Z"),
+    updatedAt: new Date("2026-05-28T12:25:33.000Z"),
   },
 ];
+
+// agents page: photos of real people are replaced with the default avatar
+const illustratedAgents: string[] = ["Simon"];
+
+export const agentList: Member[] = topAgents.map((agent) => ({
+  ...agent,
+  memberImage: illustratedAgents.includes(agent.memberNick) ? agent.memberImage : "",
+}));
