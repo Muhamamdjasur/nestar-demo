@@ -2,7 +2,7 @@ import { Box, IconButton, Stack, Typography } from "@mui/material";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import Link from "next/link";
-import { topPropertyRank } from "@/libs/config";
+import { REACT_APP_API_URL, topPropertyRank } from "@/libs/config";
 import { Property } from "@/libs/types/property/property";
 import { formatterStr } from "@/libs/utils";
 
@@ -12,7 +12,13 @@ interface PropertyCardProps {
 
 const PropertyCard = (props: PropertyCardProps) => {
   const { property } = props;
-  const imagePath: string = property?.propertyImages[0] ? property.propertyImages[0] : "/img/banner/header1.svg";
+  const propertyImage = property?.propertyImages[0];
+  // static data uses "/uploads/...", API returns "uploads/..."
+  const imagePath: string = propertyImage
+    ? propertyImage.startsWith("/")
+      ? propertyImage
+      : `${REACT_APP_API_URL}/${propertyImage}`
+    : "/img/banner/header1.svg";
 
   return (
     <Stack className="card-config">

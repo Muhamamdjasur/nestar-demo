@@ -1,21 +1,44 @@
+import { useQuery } from "@apollo/client";
 import { Box, Button, Menu, MenuItem, Pagination, Stack, Typography } from "@mui/material";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import { NextPage } from "next";
-import { MouseEvent, useState } from "react";
+import { MouseEvent, useEffect, useState } from "react";
+import { GET_PROPERTIES } from "@/apollo/user/query";
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import Filter from "@/libs/components/property/Filter";
 import PropertyCard from "@/libs/components/property/PropertyCard";
 import { propertyList, propertyTotal } from "@/libs/data/properties";
+import { Direction } from "@/libs/enums/common.enum";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
-import { Property } from "@/libs/types/property/property";
+import { Properties, Property } from "@/libs/types/property/property";
+import { PropertiesInquiry } from "@/libs/types/property/property.input";
+
+const initialInput: PropertiesInquiry = {
+  page: 1,
+  limit: 9,
+  sort: "createdAt",
+  direction: Direction.DESC,
+  search: {},
+};
 
 const PropertyList: NextPage = () => {
   const device = useDeviceDetect();
-  const [properties, setProperties] = useState<Property[]>(propertyList);
-  const [total, setTotal] = useState<number>(propertyTotal);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [sortingOpen, setSortingOpen] = useState(false);
   const [filterSortName, setFilterSortName] = useState("New");
+
+  /** APOLLO REQUESTS **/
+  const { data } = useQuery<{ getProperties: Properties }, { input: PropertiesInquiry }>(GET_PROPERTIES, {
+    fetchPolicy: "network-only",
+    variables: { input: initialInput },
+  });
+  const properties: Property[] = data?.getProperties?.list ?? propertyList;
+  const total: number = data ? data.getProperties?.metaCounter?.[0]?.total ?? 0 : propertyTotal;
+
+  /** LIFECYCLES **/
+  useEffect(() => {
+    if (data) console.log("getProperties:", data.getProperties);
+  }, [data]);
 
   /** HANDLERS **/
   const sortingClickHandler = (e: MouseEvent<HTMLElement>) => {
@@ -109,7 +132,7 @@ const PropertyList: NextPage = () => {
               <Stack className="pagination-config">
                 {properties.length !== 0 && (
                   <Stack className="pagination-box">
-                    <Pagination page={1} count={Math.ceil(total / 9)} shape="circular" color="primary" />
+                    <Pagination page={1} count={Math.ceil(total / initialInput.limit)} shape="circular" color="primary" />
                   </Stack>
                 )}
                 {properties.length !== 0 && (
