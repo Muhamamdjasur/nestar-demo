@@ -1,5 +1,7 @@
 import { Stack } from "@mui/material";
+import dynamic from "next/dynamic";
 import Head from "next/head";
+import Chat from "@/libs/components/Chat";
 import Footer from "@/libs/components/Footer";
 import HeaderFilter from "@/libs/components/homepage/HeaderFilter";
 import Top from "@/libs/components/Top";
@@ -7,6 +9,14 @@ import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+
+const threeJSStyle = { marginTop: "100px", width: "100%", height: "512px" };
+
+// three.js is loaded separately and only in the browser
+const FiberContainer = dynamic(() => import("@/libs/components/homepage/FiberContainer"), {
+  ssr: false,
+  loading: () => <div className={"threeJSContainer"} style={threeJSStyle}></div>,
+});
 
 const withLayoutMain = (Component: any) => {
   return (props: any) => {
@@ -47,10 +57,7 @@ const withLayoutMain = (Component: any) => {
             </Stack>
 
             <Stack className={"header-main"}>
-              <div
-                className={"threeJSContainer"}
-                style={{ marginTop: "100px", width: "100%", height: "512px" }}
-              ></div>
+              <FiberContainer />
               <Stack className={"container"}>
                 <HeaderFilter />
               </Stack>
@@ -59,6 +66,8 @@ const withLayoutMain = (Component: any) => {
             <Stack id={"main"}>
               <Component {...props} />
             </Stack>
+
+            <Chat />
 
             <Stack id={"footer"}>
               <Footer />

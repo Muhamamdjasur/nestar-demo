@@ -3,6 +3,7 @@ import { useTranslation } from "next-i18next";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useMemo } from "react";
+import Chat from "@/libs/components/Chat";
 import Footer from "@/libs/components/Footer";
 import Top from "@/libs/components/Top";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
@@ -126,6 +127,8 @@ const withLayoutBasic = (Component: any) => {
             <Stack id={"main"}>
               <Component {...props} />
             </Stack>
+
+            <Chat />
 
             <Stack id={"footer"}>
               <Footer />
