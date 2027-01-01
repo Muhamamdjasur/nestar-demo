@@ -1,82 +1,87 @@
-import { Stack } from "@mui/material";
-import dynamic from "next/dynamic";
-import Head from "next/head";
-import Chat from "@/libs/components/Chat";
-import Footer from "@/libs/components/Footer";
-import HeaderFilter from "@/libs/components/homepage/HeaderFilter";
-import Top from "@/libs/components/Top";
-import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
-const threeJSStyle = { marginTop: "100px", width: "100%", height: "512px" };
-
-// three.js is loaded separately and only in the browser
-const FiberContainer = dynamic(() => import("@/libs/components/homepage/FiberContainer"), {
-  ssr: false,
-  loading: () => <div className={"threeJSContainer"} style={threeJSStyle}></div>,
-});
+import React, { useEffect } from 'react';
+import useDeviceDetect from '../../hooks/useDeviceDetect';
+import Head from 'next/head';
+import Top from '../Top';
+import Footer from '../Footer';
+import { Stack } from '@mui/material';
+import FiberContainer from '../common/FiberContainer';
+import HeaderFilter from '../homepage/HeaderFilter';
+import { userVar } from '../../../apollo/store';
+import { useReactiveVar } from '@apollo/client';
+import { getJwtToken, updateUserInfo } from '../../auth';
+import Chat from '../Chat';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 
 const withLayoutMain = (Component: any) => {
-  return (props: any) => {
-    const device = useDeviceDetect();
+	return (props: any) => {
+		const device = useDeviceDetect();
+		const user = useReactiveVar(userVar);
 
-    if (device === "mobile") {
-      return (
-        <>
-          <Head>
-            <title>Nestar</title>
-            <meta name={"title"} content={`Nestar`} />
-          </Head>
-          <Stack id="mobile-wrap">
-            <Stack id={"top"}>
-              <Top />
-            </Stack>
+		/** LIFECYCLES **/
+		useEffect(() => {
+			const jwt = getJwtToken();
+			if (jwt) updateUserInfo(jwt);
+		}, []);
 
-            <Stack id={"main"}>
-              <Component {...props} />
-            </Stack>
+		/** HANDLERS **/
 
-            <Stack id={"footer"}>
-              <Footer />
-            </Stack>
-          </Stack>
-        </>
-      );
-    } else {
-      return (
-        <>
-          <Head>
-            <title>Nestar</title>
-            <meta name={"title"} content={`Nestar`} />
-          </Head>
-          <Stack id="pc-wrap">
-            <Stack id={"top"}>
-              <Top />
-            </Stack>
+		if (device == 'mobile') {
+			return (
+				<>
+					<Head>
+						<title>Nestar</title>
+						<meta name={'title'} content={`Nestar`} />
+					</Head>
+					<Stack id="mobile-wrap">
+						<Stack id={'top'}>
+							<Top />
+						</Stack>
 
-            <Stack className={"header-main"}>
-              <FiberContainer />
-              <Stack className={"container"}>
-                <HeaderFilter />
-              </Stack>
-            </Stack>
+						<Stack id={'main'}>
+							<Component {...props} />
+						</Stack>
 
-            <Stack id={"main"}>
-              <Component {...props} />
-            </Stack>
+						<Stack id={'footer'}>
+							<Footer />
+						</Stack>
+					</Stack>
+				</>
+			);
+		} else {
+			return (
+				<>
+					<Head>
+						<title>Nestar</title>
+						<meta name={'title'} content={`Nestar`} />
+					</Head>
+					<Stack id="pc-wrap">
+						<Stack id={'top'}>
+							<Top />
+						</Stack>
 
-            <Chat />
+						<Stack className={'header-main'}>
+							<FiberContainer />
+							<Stack className={'container'}>
+								<HeaderFilter />
+							</Stack>
+						</Stack>
 
-            <Stack id={"footer"}>
-              <Footer />
-            </Stack>
-          </Stack>
-        </>
-      );
-    }
-  };
+						<Stack id={'main'}>
+							<Component {...props} />
+						</Stack>
+
+						{user?._id && <Chat />}
+
+						<Stack id={'footer'}>
+							<Footer />
+						</Stack>
+					</Stack>
+				</>
+			);
+		}
+	};
 };
 
 export default withLayoutMain;

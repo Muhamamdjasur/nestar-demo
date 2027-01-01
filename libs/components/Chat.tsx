@@ -1,114 +1,145 @@
-import { Badge, Box, Stack } from "@mui/material";
-import { styled } from "@mui/material/styles";
-import CloseFullscreenIcon from "@mui/icons-material/CloseFullscreen";
-import MarkChatUnreadIcon from "@mui/icons-material/MarkChatUnread";
-import SendIcon from "@mui/icons-material/Send";
-import { useRouter } from "next/router";
-import { ChangeEvent, KeyboardEvent, useCallback, useEffect, useState } from "react";
-import ScrollableFeed from "react-scrollable-feed";
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Avatar, Box, Stack } from '@mui/material';
+import SendIcon from '@mui/icons-material/Send';
+import Badge from '@mui/material/Badge';
+import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
+import MarkChatUnreadIcon from '@mui/icons-material/MarkChatUnread';
+import { useRouter } from 'next/router';
+import ScrollableFeed from 'react-scrollable-feed';
 
-const RippleBadge = styled(Badge)(() => ({
-  "& .MuiBadge-badge": {
-    backgroundColor: "#b4dcff8f",
-    color: "#2c40bdd6",
-    boxShadow: "0",
-    "&::after": {
-      position: "absolute",
-      top: "0px",
-      left: "0px",
-      width: "100%",
-      height: "100%",
-      borderRadius: "50%",
-      animation: "ripple 1.2s infinite ease-in-out",
-      border: "2px solid #32c2c1",
-      content: '""',
-    },
-  },
-  "@keyframes ripple": {
-    "0%": {
-      transform: "scale(.8)",
-      opacity: 1,
-    },
-    "100%": {
-      transform: "scale(2.4)",
-      opacity: 0,
-    },
-  },
-}));
+const NewMessage = (type: any) => {
+	if (type === 'right') {
+		return (
+			<Box
+				component={'div'}
+				flexDirection={'row'}
+				style={{ display: 'flex' }}
+				alignItems={'flex-end'}
+				justifyContent={'flex-end'}
+				sx={{ m: '10px 0px' }}
+			>
+				<div className={'msg_right'}></div>
+			</Box>
+		);
+	} else {
+		return (
+			<Box flexDirection={'row'} style={{ display: 'flex' }} sx={{ m: '10px 0px' }} component={'div'}>
+				<Avatar alt={'jonik'} src={'/img/profile/defaultUser.svg'} />
+				<div className={'msg_left'}></div>
+			</Box>
+		);
+	}
+};
 
 const Chat = () => {
-  const router = useRouter();
-  const [messageInput, setMessageInput] = useState<string>("");
-  const [open, setOpen] = useState(false);
-  const [openButton, setOpenButton] = useState(false);
-  // number of online users will come from the socket
-  const onlineUsers: number = 0;
+	const chatContentRef = useRef<HTMLDivElement>(null);
+	const [messagesList, setMessagesList] = useState([]);
+	const [onlineUsers, setOnlineUsers] = useState<number>(0);
+	const textInput = useRef(null);
+	const [message, setMessage] = useState<string>('');
+	const [open, setOpen] = useState(false);
+	const [openButton, setOpenButton] = useState(false);
+	const router = useRouter();
 
-  /** LIFECYCLES **/
-  useEffect(() => {
-    setOpenButton(false);
-    const timeoutId = setTimeout(() => {
-      setOpenButton(true);
-    }, 100);
-    return () => clearTimeout(timeoutId);
-  }, [router.pathname]);
+	/** LIFECYCLES **/
+	useEffect(() => {
+		const timeoutId = setTimeout(() => {
+			setOpenButton(true);
+		}, 100);
+		return () => clearTimeout(timeoutId);
+	}, []);
 
-  /** HANDLERS **/
-  const handleOpenChat = () => {
-    setOpen((prevState) => !prevState);
-  };
+	useEffect(() => {
+		setOpenButton(false);
+	}, [router.pathname]);
 
-  const getInputMessageHandler = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-    setMessageInput(e.target.value);
-  }, []);
+	/** HANDLERS **/
+	const handleOpenChat = () => {
+		setOpen((prevState) => !prevState);
+	};
 
-  const getKeyHandler = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key == "Enter") onClickHandler();
-  };
+	const getInputMessageHandler = useCallback(
+		(e: any) => {
+			const text = e.target.value;
+			setMessage(text);
+		},
+		[message],
+	);
 
-  // messaging will be connected with the socket later
-  const onClickHandler = () => {
-    setMessageInput("");
-  };
+	const getKeyHandler = (e: any) => {
+		try {
+			if (e.key == 'Enter') {
+				onClickHandler();
+			}
+		} catch (err: any) {
+			console.log(err);
+		}
+	};
 
-  return (
-    <Stack className="chatting">
-      {openButton ? (
-        <button className="chat-button" onClick={handleOpenChat}>
-          {open ? <CloseFullscreenIcon /> : <MarkChatUnreadIcon />}
-        </button>
-      ) : null}
-      <Stack className={`chat-frame ${open ? "open" : ""}`}>
-        <Box className={"chat-top"} component={"div"}>
-          <div style={{ fontFamily: "Nunito" }}>Online Chat</div>
-          <RippleBadge style={{ margin: "-18px 0 0 21px" }} badgeContent={onlineUsers} />
-        </Box>
-        <Box className={"chat-content"} id="chat-content" component={"div"}>
-          <ScrollableFeed>
-            <Stack className={"chat-main"}>
-              <Box flexDirection={"row"} style={{ display: "flex" }} sx={{ m: "10px 0px" }} component={"div"}>
-                <div className={"welcome"}>Welcome to Live chat!</div>
-              </Box>
-            </Stack>
-          </ScrollableFeed>
-        </Box>
-        <Box className={"chat-bott"} component={"div"}>
-          <input
-            type={"text"}
-            name={"message"}
-            className={"msg-input"}
-            placeholder={"Type message"}
-            value={messageInput}
-            onChange={getInputMessageHandler}
-            onKeyDown={getKeyHandler}
-          />
-          <button className={"send-msg-btn"} onClick={onClickHandler}>
-            <SendIcon style={{ color: "#fff" }} />
-          </button>
-        </Box>
-      </Stack>
-    </Stack>
-  );
+	const onClickHandler = () => {};
+
+	return (
+		<Stack className="chatting">
+			{openButton ? (
+				<button className="chat-button" onClick={handleOpenChat}>
+					{open ? <CloseFullscreenIcon /> : <MarkChatUnreadIcon />}
+				</button>
+			) : null}
+			<Stack className={`chat-frame ${open ? 'open' : ''}`}>
+				<Box className={'chat-top'} component={'div'}>
+					<div style={{ fontFamily: 'Nunito' }}>Online Chat</div>
+					<Badge
+						style={{
+							margin: '-30px 0 0 20px',
+							color: '#33c1c1',
+							background: 'none',
+						}}
+						badgeContent={4}
+					/>
+				</Box>
+				<Box className={'chat-content'} id="chat-content" ref={chatContentRef} component={'div'}>
+					<ScrollableFeed>
+						<Stack className={'chat-main'}>
+							<Box flexDirection={'row'} style={{ display: 'flex' }} sx={{ m: '10px 0px' }} component={'div'}>
+								<div className={'msg-left'}>Welcome to Live chat!</div>
+							</Box>
+							{messagesList}
+							<>
+								<Box
+									component={'div'}
+									flexDirection={'row'}
+									style={{ display: 'flex' }}
+									alignItems={'flex-end'}
+									justifyContent={'flex-end'}
+									sx={{ m: '10px 0px' }}
+								>
+									<div className={'msg-right'}>hi</div>
+								</Box>
+								<Box flexDirection={'row'} style={{ display: 'flex' }} sx={{ m: '10px 0px' }} component={'div'}>
+									<Avatar alt={'jonik'} src={'/img/profile/defaultUser.svg'} />
+									<div className={'msg-left'}>Hi</div>
+								</Box>
+							</>
+						</Stack>
+					</ScrollableFeed>
+				</Box>
+				<Box className={'chat-bott'} component={'div'}>
+					<input
+						ref={textInput}
+						type={'text'}
+						name={'message'}
+						className={'msg-input'}
+						placeholder={'Type message'}
+						onChange={getInputMessageHandler}
+						onKeyDown={getKeyHandler}
+					/>
+					<button className={'send-msg-btn'} onClick={onClickHandler}>
+						<SendIcon style={{ color: '#fff' }} />
+					</button>
+				</Box>
+			</Stack>
+		</Stack>
+	);
 };
 
 export default Chat;
